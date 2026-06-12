@@ -1,0 +1,14 @@
+Nouvel article créé
+
+Bonjour <%= @admin.username %>,
+
+Un nouvel article vient d'être créé :
+
+Titre: <%= @article.title %>
+Auteur: @<%= @article.user.username %>
+Date: <%= l(@article.created_at, format: :long) %>
+
+Extrait:
+<%= truncate(@article.content, length: 200) %>
+
+Voir l'article complet: <%= admin_articles_url %>

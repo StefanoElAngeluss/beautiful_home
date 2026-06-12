@@ -1,0 +1,52 @@
+<div class="container mx-auto px-4 py-8">
+  <h1 class="text-3xl font-bold text-gray-900 mb-8">Dashboard Admin</h1>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white border border-gray-200 rounded-lg p-6">
+      <p class="text-gray-600 text-sm mb-2">Total d'utilisateurs</p>
+      <p class="text-4xl font-bold text-blue-600"><%= @users_count %></p>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-lg p-6">
+      <p class="text-gray-600 text-sm mb-2">Total d'articles</p>
+      <p class="text-4xl font-bold text-green-600"><%= @articles_count %></p>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-lg p-6">
+      <p class="text-gray-600 text-sm mb-2">Notifications non lues</p>
+      <p class="text-4xl font-bold text-red-600"><%= @unread_count %></p>
+    </div>
+  </div>
+
+  <!-- Navigation Admin -->
+  <div class="flex gap-4 mb-8">
+    <%= link_to "Gérer les utilisateurs", admin_users_path, class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg" %>
+    <%= link_to "Gérer les articles", admin_articles_path, class: "bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg" %>
+  </div>
+
+  <!-- Notifications -->
+  <div class="bg-white border border-gray-200 rounded-lg p-6">
+    <h2 class="text-xl font-bold text-gray-900 mb-4">Notifications récentes</h2>
+
+    <% if @notifications.any? %>
+      <div class="space-y-3">
+        <% @notifications.each do |notification| %>
+          <div class="flex justify-between items-start p-4 <%= notification.read? ? 'bg-gray-50' : 'bg-blue-50 border border-blue-200' %> rounded-lg">
+            <div class="flex-1">
+              <p class="<%= notification.read? ? 'text-gray-600' : 'text-blue-900 font-medium' %>">
+                <%= notification.message %>
+              </p>
+              <p class="text-xs text-gray-500 mt-1">
+                <%= time_ago_in_words(notification.created_at) %> ago
+              </p>
+            </div>
+            <% unless notification.read? %>
+              <%= button_to "✓", mark_as_read_admin_notification_path(notification), method: :post, class: "text-blue-600 hover:text-blue-700 font-bold border-0 bg-transparent p-0" %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-gray-600">Aucune notification</p>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,168 @@
+<div class="bg-white">
+  <!-- Hero Section -->
+  <div class="relative overflow-hidden bg-gradient-to-b from-blue-50 to-white">
+    <div class="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">
+      <div class="text-center">
+        <div class="mb-8 inline-block rounded-full bg-blue-100 px-4 py-1.5">
+          <span class="text-sm font-semibold text-blue-700">✨ Bienvenue sur Beautiful</span>
+        </div>
+
+        <h1 class="text-5xl font-bold tracking-tight text-gray-900 sm:text-6xl">
+          Partagez vos idées avec le monde
+        </h1>
+
+        <p class="mx-auto mt-6 max-w-2xl text-xl text-gray-600">
+          Une plateforme simple et puissante pour publier des articles, gérer votre contenu et engager votre audience. Construit avec Rails et Tailwind CSS.
+        </p>
+
+        <div class="mt-10 flex items-center justify-center gap-x-6">
+          <% if user_signed_in? %>
+            <%= link_to "Créer un article", new_article_path, class: "rounded-lg bg-blue-600 px-8 py-3 font-semibold text-white hover:bg-blue-700 transition shadow-lg" %>
+            <%= link_to "Voir tous les articles", articles_path, class: "rounded-lg border border-gray-300 px-8 py-3 font-semibold text-gray-900 hover:bg-gray-50 transition" %>
+          <% else %>
+            <%= link_to "Commencer gratuitement", new_user_registration_path, class: "rounded-lg bg-blue-600 px-8 py-3 font-semibold text-white hover:bg-blue-700 transition shadow-lg" %>
+            <%= link_to "Voir les articles", articles_path, class: "rounded-lg border border-gray-300 px-8 py-3 font-semibold text-gray-900 hover:bg-gray-50 transition" %>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Decorative gradient -->
+      <div class="absolute inset-0 -z-10 overflow-hidden">
+        <div class="absolute -top-40 right-0 -z-10 transform-gpu blur-3xl" aria-hidden="true">
+          <div class="aspect-[1404/767] w-[87.75rem] bg-gradient-to-r from-blue-400 to-cyan-400 opacity-25"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <div class="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+        Tout ce dont vous avez besoin
+      </h2>
+      <p class="mt-4 text-lg text-gray-600">
+        Une plateforme complète pour gérer votre contenu et votre communauté
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+      <!-- Feature 1 -->
+      <div class="rounded-lg border border-gray-200 bg-white p-8 hover:shadow-lg transition">
+        <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100">
+          <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+        </div>
+        <h3 class="mt-6 text-lg font-semibold text-gray-900">Éditeur Simple</h3>
+        <p class="mt-2 text-gray-600">Créez et publiez des articles en quelques clics. L'interface intuitive rend la rédaction facile.</p>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="rounded-lg border border-gray-200 bg-white p-8 hover:shadow-lg transition">
+        <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100">
+          <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3.914a3 3 0 01-2.973-2.665A9.969 9.969 0 1115 21z" />
+          </svg>
+        </div>
+        <h3 class="mt-6 text-lg font-semibold text-gray-900">Gestion des Utilisateurs</h3>
+        <p class="mt-2 text-gray-600">Système d'authentification sécurisé avec rôles admin pour une gestion complète.</p>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="rounded-lg border border-gray-200 bg-white p-8 hover:shadow-lg transition">
+        <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100">
+          <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+          </svg>
+        </div>
+        <h3 class="mt-6 text-lg font-semibold text-gray-900">Notifications</h3>
+        <p class="mt-2 text-gray-600">Recevez des notifications instantanées par email et sur la plateforme. Restez informé de chaque activité.</p>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="rounded-lg border border-gray-200 bg-white p-8 hover:shadow-lg transition">
+        <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100">
+          <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+        </div>
+        <h3 class="mt-6 text-lg font-semibold text-gray-900">Dashboard Admin</h3>
+        <p class="mt-2 text-gray-600">Gérez tous les utilisateurs et articles depuis un tableau de bord puissant et intuitif.</p>
+      </div>
+
+      <!-- Feature 5 -->
+      <div class="rounded-lg border border-gray-200 bg-white p-8 hover:shadow-lg transition">
+        <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100">
+          <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <h3 class="mt-6 text-lg font-semibold text-gray-900">Sécurisé</h3>
+        <p class="mt-2 text-gray-600">Authentification robuste et gestion sécurisée des données avec Rails et Devise.</p>
+      </div>
+
+      <!-- Feature 6 -->
+      <div class="rounded-lg border border-gray-200 bg-white p-8 hover:shadow-lg transition">
+        <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100">
+          <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <h3 class="mt-6 text-lg font-semibold text-gray-900">Performance</h3>
+        <p class="mt-2 text-gray-600">Construit avec Rails et Tailwind CSS pour une performance optimale et un UX fluide.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Section -->
+  <div class="bg-blue-600 py-16">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="grid grid-cols-1 gap-12 sm:grid-cols-3">
+        <div class="text-center">
+          <div class="text-4xl font-bold text-white">100%</div>
+          <p class="mt-2 text-blue-100">Open Source</p>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl font-bold text-white">∞</div>
+          <p class="mt-2 text-blue-100">Articles Possible</p>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl font-bold text-white">24/7</div>
+          <p class="mt-2 text-blue-100">Disponible</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Section -->
+  <div class="bg-gradient-to-r from-blue-50 to-indigo-50 py-24">
+    <div class="mx-auto max-w-2xl text-center px-6">
+      <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+        Prêt à commencer ?
+      </h2>
+      <p class="mt-6 text-lg text-gray-600">
+        Rejoignez notre communauté de créateurs et commencez à partager votre contenu dès aujourd'hui.
+      </p>
+      <div class="mt-10 flex items-center justify-center gap-x-6">
+        <% if user_signed_in? %>
+          <%= link_to "Aller aux articles", articles_path, class: "rounded-lg bg-blue-600 px-8 py-3 font-semibold text-white hover:bg-blue-700 transition shadow-lg" %>
+        <% else %>
+          <%= link_to "S'inscrire gratuitement", new_user_registration_path, class: "rounded-lg bg-blue-600 px-8 py-3 font-semibold text-white hover:bg-blue-700 transition shadow-lg" %>
+          <%= link_to "Se connecter", new_user_session_path, class: "rounded-lg border border-gray-300 px-8 py-3 font-semibold text-gray-900 hover:bg-gray-50 transition" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-200 bg-white py-12">
+    <div class="mx-auto max-w-7xl px-6 text-center">
+      <p class="text-gray-600">
+        Beautiful © <%= Date.today.year %>. Construit avec
+        <span class="text-red-500">❤️</span>
+        en utilisant Rails et Tailwind CSS.
+      </p>
+    </div>
+  </footer>
+</div>

@@ -1,0 +1,11 @@
+Nouvel utilisateur inscrit
+
+Bonjour <%= @admin.username %>,
+
+Un nouvel utilisateur vient de s'inscrire :
+
+Utilisateur: @<%= @user.username %>
+Email: <%= @user.email %>
+Date: <%= l(@user.created_at, format: :long) %>
+
+Accéder à la dashboard: <%= admin_users_url %>

@@ -1,0 +1,9 @@
+<% if page.current? %>
+  <%= content_tag :li, data: { remote: remote }, rel: page.rel, class: 'inline-block' do %>
+    <%= content_tag :a, page, class: 'px-3 py-2 bg-blue-600 text-white rounded-md font-medium' %>
+  <% end %>
+<% else %>
+  <li class="inline-block">
+    <%= link_to page, url, remote: remote, rel: page.rel, class: 'px-3 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 font-medium' %>
+  </li>
+<% end %>

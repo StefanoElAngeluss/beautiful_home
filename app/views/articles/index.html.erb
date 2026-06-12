@@ -1,0 +1,46 @@
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Articles</h1>
+    <% if user_signed_in? %>
+      <%= link_to "Créer un article", new_article_path, class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium" %>
+    <% end %>
+  </div>
+
+  <% if @articles.any? %>
+    <div class="space-y-6">
+      <% @articles.each do |article| %>
+        <div class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition">
+          <div class="flex justify-between items-start mb-2">
+            <div>
+              <h2 class="text-xl font-bold text-gray-900 mb-1"><%= link_to article.title, article_path(article), class: "hover:text-blue-600" %></h2>
+              <p class="text-sm text-gray-600">
+                par <span class="font-medium">@<%= article.user.username %></span>
+                · <%= time_ago_in_words(article.created_at) %> ago
+              </p>
+            </div>
+            <% if user_signed_in? && (current_user.admin? || current_user == article.user) %>
+              <div class="flex gap-2">
+                <%= link_to "✏️", edit_article_path(article), class: "text-blue-600 hover:text-blue-700" %>
+                <%= link_to "🗑️", article_path(article), method: :delete, data: { confirm: "Sûr?" }, class: "text-red-600 hover:text-red-700" %>
+              </div>
+            <% end %>
+          </div>
+          <p class="text-gray-700 line-clamp-3"><%= truncate(article.content, length: 200) %></p>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="mt-12 flex justify-center">
+      <%= paginate @articles %>
+    </div>
+  <% else %>
+    <div class="bg-gray-50 border border-gray-200 rounded-lg p-8 text-center">
+      <p class="text-gray-600 mb-4">Aucun article pour le moment</p>
+      <% if user_signed_in? %>
+        <%= link_to "Créer le premier article", new_article_path, class: "text-blue-600 hover:text-blue-700 font-medium" %>
+      <% else %>
+        <%= link_to "Se connecter pour créer un article", new_user_session_path, class: "text-blue-600 hover:text-blue-700 font-medium" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

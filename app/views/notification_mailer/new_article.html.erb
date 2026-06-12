@@ -1,0 +1,27 @@
+<h1>Nouvel article créé</h1>
+
+<p>
+  Bonjour <%= @admin.username %>,
+</p>
+
+<p>
+  Un nouvel article vient d'être créé :
+</p>
+
+<p>
+  <strong>Titre:</strong> <%= @article.title %><br>
+  <strong>Auteur:</strong> @<%= @article.user.username %><br>
+  <strong>Date:</strong> <%= l(@article.created_at, format: :long) %>
+</p>
+
+<p>
+  <strong>Extrait:</strong>
+</p>
+
+<p>
+  <%= truncate(@article.content, length: 200) %>
+</p>
+
+<p>
+  <%= link_to "Voir l'article complet", admin_articles_url %>
+</p>

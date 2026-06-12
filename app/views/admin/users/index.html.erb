@@ -1,0 +1,52 @@
+<div class="container mx-auto px-4 py-8 max-w-6xl">
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Gérer les utilisateurs</h1>
+    <%= link_to "← Dashboard", admin_dashboard_path, class: "text-blue-600 hover:text-blue-700" %>
+  </div>
+
+  <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+    <table class="w-full">
+      <thead class="bg-gray-50 border-b border-gray-200">
+        <tr>
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-900">Username</th>
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-900">Email</th>
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-900">Rôle</th>
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-900">Date d'inscription</th>
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-900">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <% @users.each do |user| %>
+          <tr class="hover:bg-gray-50">
+            <td class="px-6 py-4 text-sm text-gray-900">
+              <span class="font-medium">@<%= user.username %></span>
+              <% if user == current_user %>
+                <span class="ml-2 text-xs text-gray-600">(Vous)</span>
+              <% end %>
+            </td>
+            <td class="px-6 py-4 text-sm text-gray-600"><%= user.email %></td>
+            <td class="px-6 py-4 text-sm">
+              <% if user.admin? %>
+                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-medium">Admin</span>
+              <% else %>
+                <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-xs font-medium">Utilisateur</span>
+              <% end %>
+            </td>
+            <td class="px-6 py-4 text-sm text-gray-600">
+              <%= l(user.created_at, format: :short) %>
+            </td>
+            <td class="px-6 py-4 text-sm">
+              <div class="flex gap-2">
+                <%= link_to "Éditer", edit_admin_user_path(user), class: "text-blue-600 hover:text-blue-700" %>
+                <% unless user == current_user %>
+                  <%= link_to (user.admin? ? "Rétrograder" : "Promouvoir"), toggle_admin_admin_user_path(user), method: :post, class: "text-purple-600 hover:text-purple-700" %>
+                  <%= link_to "Supprimer", admin_user_path(user), method: :delete, data: { confirm: "Sûr?" }, class: "text-red-600 hover:text-red-700" %>
+                <% end %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

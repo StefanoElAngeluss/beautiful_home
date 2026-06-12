@@ -1,0 +1,19 @@
+<h1>Nouvel utilisateur inscrit</h1>
+
+<p>
+  Bonjour <%= @admin.username %>,
+</p>
+
+<p>
+  Un nouvel utilisateur vient de s'inscrire :
+</p>
+
+<p>
+  <strong>Utilisateur:</strong> @<%= @user.username %><br>
+  <strong>Email:</strong> <%= @user.email %><br>
+  <strong>Date:</strong> <%= l(@user.created_at, format: :long) %>
+</p>
+
+<p>
+  <%= link_to "Accéder à la dashboard", admin_users_url %>
+</p>

@@ -1,0 +1,31 @@
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+  <h1 class="text-3xl font-bold text-gray-900 mb-8">Éditer l'article</h1>
+
+  <%= form_with model: @article, local: true, class: "space-y-6" do |f| %>
+    <% if @article.errors.any? %>
+      <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+        <h2 class="text-red-900 font-bold mb-2">Erreurs :</h2>
+        <ul class="text-red-700 list-disc list-inside">
+          <% @article.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= f.label :title, "Titre", class: "block text-sm font-medium text-gray-900 mb-2" %>
+      <%= f.text_field :title, class: "w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= f.label :content, "Contenu", class: "block text-sm font-medium text-gray-900 mb-2" %>
+      <%= f.text_area :content, rows: 12, class: "w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    </div>
+
+    <div class="flex gap-4">
+      <%= f.submit "Sauvegarder", class: "bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium" %>
+      <%= link_to "Annuler", @article, class: "bg-gray-200 hover:bg-gray-300 text-gray-900 px-6 py-2 rounded-lg font-medium" %>
+    </div>
+  <% end %>
+</div>
